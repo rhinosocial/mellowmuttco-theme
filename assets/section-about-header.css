@@ -1,0 +1,54 @@
+/* ============================================================
+   MellowMuttCo — About Header & Content
+   ============================================================ */
+
+.about-content {
+  background: var(--color-cream);
+  padding: var(--section-padding) 0;
+}
+
+.about-content__inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.about-content__section {
+  margin-top: 48px;
+}
+
+.about-content__section:first-child {
+  margin-top: 0;
+}
+
+.about-content__section h2 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--color-bark);
+  margin-bottom: 16px;
+}
+
+.about-content__section p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-bark);
+  line-height: 1.8;
+}
+
+.about-content__section p + p {
+  margin-top: 16px;
+}
+
+@media (max-width: 767px) {
+  .about-content {
+    padding: var(--section-padding-mobile) 0;
+  }
+
+  .about-content__section h2 {
+    font-size: 24px;
+  }
+
+  .about-content__section {
+    margin-top: 32px;
+  }
+}

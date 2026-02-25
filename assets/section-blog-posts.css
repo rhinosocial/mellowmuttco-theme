@@ -1,0 +1,29 @@
+/* ============================================================
+   MellowMuttCo — Blog Posts
+   ============================================================ */
+
+.blog-posts {
+  padding: var(--section-padding) 0;
+}
+
+.blog-posts__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.blog-posts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 767px) {
+  .blog-posts {
+    padding: var(--section-padding-mobile) 0;
+  }
+
+  .blog-posts__grid {
+    grid-template-columns: 1fr;
+  }
+}

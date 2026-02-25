@@ -1,0 +1,11 @@
+{%- comment -%}
+  Price Snippet
+  Usage: {% render 'price', product: product %}
+{%- endcomment -%}
+
+{%- if product.compare_at_price > product.price -%}
+  <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+  <span class="product-card__price-current">{{ product.price | money }}</span>
+{%- else -%}
+  <span class="product-card__price-current">{{ product.price | money }}</span>
+{%- endif -%}

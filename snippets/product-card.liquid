@@ -1,0 +1,59 @@
+{%- comment -%}
+  Product Card Snippet
+  Usage: {% render 'product-card', product: product %}
+{%- endcomment -%}
+
+<div class="product-card animate-in">
+  <a href="{{ product.url }}" class="product-card__image-wrap" aria-label="{{ product.title }}">
+    {% if product.featured_image %}
+      <img
+        class="product-card__image"
+        src="{{ product.featured_image | image_url: width: 600 }}"
+        alt="{{ product.featured_image.alt | escape }}"
+        width="600"
+        height="600"
+        loading="lazy"
+      >
+    {% else %}
+      <div class="card-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      </div>
+    {% endif %}
+
+    {% if product.compare_at_price > product.price %}
+      <span class="product-card__badge badge badge--amber">Sale</span>
+    {% endif %}
+  </a>
+
+  <div class="product-card__content">
+    {% if product.vendor %}
+      <div class="product-card__vendor">{{ product.vendor }}</div>
+    {% endif %}
+
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    <div class="product-card__price">
+      {% render 'price', product: product %}
+    </div>
+
+    {% if product.available %}
+      <div class="product-card__quick-add">
+        <form data-product-form>
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="btn btn--primary btn--full btn--add-to-cart" style="padding: 10px 20px; font-size: 13px;">
+            {{ 'products.product.add_to_cart' | t }}
+          </button>
+        </form>
+      </div>
+    {% else %}
+      <div class="product-card__quick-add">
+        <button class="btn btn--secondary btn--full" disabled style="padding: 10px 20px; font-size: 13px;">
+          {{ 'products.product.sold_out' | t }}
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</div>

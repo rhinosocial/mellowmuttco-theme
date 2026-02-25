@@ -1,0 +1,86 @@
+<style>
+  .collection-page { background: var(--color-cream); }
+  .collection-page__products { max-width: var(--max-width); margin: 0 auto; padding: var(--section-padding) var(--content-padding); }
+  .collection-page__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .collection-page__empty { text-align: center; padding: 80px 0; }
+  .collection-page__empty h2 { font-family: var(--font-heading); font-size: 28px; color: var(--color-bark); }
+  .collection-page__empty p { color: var(--color-clay); margin-top: 8px; }
+  .collection-pagination { display: flex; justify-content: center; gap: 8px; margin-top: 48px; }
+  .collection-pagination a, .collection-pagination span { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; font-size: 14px; font-weight: 500; transition: all var(--transition); }
+  .collection-pagination a { color: var(--color-bark); border: 1px solid var(--color-tan); }
+  .collection-pagination a:hover { background: var(--color-amber); color: var(--color-white); border-color: var(--color-amber); }
+  .collection-pagination span.current { background: var(--color-amber); color: var(--color-white); border: 1px solid var(--color-amber); }
+  @media (max-width: 1023px) { .collection-page__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 767px) {
+    .collection-page__products { padding: var(--section-padding-mobile) var(--content-padding); }
+    .collection-page__grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<section class="collection-page" data-section-id="{{ section.id }}">
+  <div class="page-header">
+    <h1>{{ collection.title }}</h1>
+    <div class="page-header__accent"></div>
+  </div>
+
+  {%- if collection.description != blank -%}
+    <div style="text-align:center;max-width:700px;margin:0 auto;padding:24px var(--content-padding) 0;">
+      <p style="font-size:16px;color:var(--color-clay);line-height:1.6;">{{ collection.description }}</p>
+    </div>
+  {%- endif -%}
+
+  <div class="collection-page__products">
+    {% if collection.products.size > 0 %}
+      <div class="collection-page__grid">
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </div>
+
+      {% if paginate %}
+        {% if paginate.pages > 1 %}
+          <div class="collection-pagination">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}" aria-label="Previous page">&laquo;</a>
+            {% endif %}
+            {% for part in paginate.parts %}
+              {% if part.is_link %}
+                <a href="{{ part.url }}">{{ part.title }}</a>
+              {% else %}
+                <span class="current">{{ part.title }}</span>
+              {% endif %}
+            {% endfor %}
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}" aria-label="Next page">&raquo;</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endif %}
+    {% else %}
+      <div class="collection-page__empty">
+        <h2>No products found</h2>
+        <p>Check back soon — we're always adding new products.</p>
+        <a href="/collections" class="btn btn--primary" style="margin-top:24px;">Browse All Collections</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Page",
+  "tag": "section",
+  "class": "collection-template-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

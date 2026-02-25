@@ -1,0 +1,24 @@
+{
+  "current": {
+    "color_bark": "#3D2B1F",
+    "color_amber": "#C8935A",
+    "color_sage": "#8FA87E",
+    "color_cream": "#F6F0E8",
+    "color_warm_white": "#FDFAF6",
+    "color_tan": "#E8D5BE",
+    "color_forest": "#2C4A3E",
+    "color_clay": "#B8856C",
+    "color_amber_dark": "#B8824E",
+    "color_amber_accessible": "#A67A42",
+    "heading_font": "DM Serif Display",
+    "body_font": "Outfit",
+    "base_font_size": 16,
+    "logo_width": 160,
+    "social_email": "hello@mellowmuttco.com",
+    "enable_cart_drawer": true,
+    "free_shipping_threshold": 50,
+    "content_for_index": [
+
+    ]
+  }
+}

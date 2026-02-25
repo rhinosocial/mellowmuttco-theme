@@ -1,0 +1,127 @@
+{{ 'section-hero.css' | asset_url | stylesheet_tag }}
+
+<section class="hero-banner" data-section-id="{{ section.id }}">
+  <div class="hero-banner__media">
+    {%- if section.settings.image -%}
+      <img
+        class="hero-banner__image"
+        src="{{ section.settings.image | image_url: width: 1920 }}"
+        alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+        width="1920"
+        height="1080"
+        loading="eager"
+        fetchpriority="high"
+      >
+    {%- else -%}
+      <div class="hero-banner__placeholder"></div>
+    {%- endif -%}
+    <div class="hero-banner__overlay"></div>
+  </div>
+
+  <div class="hero-banner__content">
+    <div class="hero-banner__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="hero-banner__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      <h1 class="hero-banner__heading">{{ section.settings.heading }}</h1>
+
+      {%- if section.settings.description != blank -%}
+        <p class="hero-banner__description">{{ section.settings.description }}</p>
+      {%- endif -%}
+
+      <div class="hero-banner__buttons">
+        {%- if section.settings.button_1_label != blank -%}
+          <a href="{{ section.settings.button_1_link }}" class="btn btn--primary">
+            {{ section.settings.button_1_label }}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a href="{{ section.settings.button_2_link }}" class="btn btn--secondary-light">
+            {{ section.settings.button_2_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.trust_text != blank -%}
+        <p class="hero-banner__trust">{{ section.settings.trust_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "hero-banner-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 70,
+      "unit": "%"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "VET-INFORMED WELLNESS"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Gentle Care for <em>Senior Dogs</em> & Anxious Pups</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Vet-informed products that actually make a difference — orthopedic beds, joint supplements, calming solutions, and more."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Button 1 label",
+      "default": "Shop Senior Wellness"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Button 2 label",
+      "default": "Shop Calming Solutions"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "text",
+      "id": "trust_text",
+      "label": "Trust text below buttons",
+      "default": "⭐ Trusted by thousands of pet parents across the US"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

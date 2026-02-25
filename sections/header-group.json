@@ -1,0 +1,27 @@
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "enable": true,
+        "text": "🐾 Free Shipping on Orders $50+",
+        "link_text": "Shop Senior Wellness",
+        "background_color": "#2C4A3E"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_width": 160,
+        "menu": "main-menu",
+        "enable_sticky": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

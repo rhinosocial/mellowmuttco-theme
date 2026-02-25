@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "header": {
+      "type": "about-header",
+      "settings": {
+        "page_title": "Contact Us"
+      },
+      "blocks": {
+        "block-1": {
+          "type": "content_block",
+          "settings": {
+            "heading": "Get in Touch",
+            "text": "<p>We'd love to hear from you! Whether you have a question about our products, need help choosing the right item for your pup, or just want to say hello — our team is here to help.</p><p>Email us at <strong>hello@mellowmuttco.com</strong> and we'll get back to you within 24 hours during business days.</p>"
+          }
+        }
+      },
+      "block_order": ["block-1"]
+    }
+  },
+  "order": ["header"]
+}

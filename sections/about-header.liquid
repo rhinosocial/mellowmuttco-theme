@@ -1,0 +1,99 @@
+{{ 'section-about-header.css' | asset_url | stylesheet_tag }}
+
+<div class="page-header">
+  <h1>{{ section.settings.page_title | default: page.title | default: 'Our Story' }}</h1>
+  <div class="page-header__accent"></div>
+</div>
+
+<section class="about-content" data-section-id="{{ section.id }}">
+  <div class="about-content__inner">
+    {%- for block in section.blocks -%}
+      <div class="about-content__section animate-in" {{ block.shopify_attributes }}>
+        {%- if block.settings.heading != blank -%}
+          <h2>{{ block.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if block.settings.text != blank -%}
+          {{ block.settings.text }}
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+
+    {%- if section.blocks.size == 0 -%}
+      {%- comment -%} Fallback: render the page content {%- endcomment -%}
+      <div class="about-content__section">
+        {{ page.content }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Header",
+  "tag": "section",
+  "class": "about-header-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page title",
+      "default": "Our Story"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "content_block",
+      "name": "Content Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Why We Started MellowMuttCo"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Content",
+          "default": "<p>MellowMuttCo was born from a deeply personal place — watching our own senior dogs struggle with the challenges of aging. We noticed a gap in the market: plenty of flashy pet products, but very few designed with real care for older dogs and their unique needs. We set out to change that.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Header",
+      "blocks": [
+        {
+          "type": "content_block",
+          "settings": {
+            "heading": "Why We Started MellowMuttCo",
+            "text": "<p>MellowMuttCo was born from a deeply personal place — watching our own senior dogs struggle with the challenges of aging. We noticed a gap in the market: plenty of flashy pet products, but very few designed with real care for older dogs and their unique needs. We set out to change that.</p>"
+          }
+        },
+        {
+          "type": "content_block",
+          "settings": {
+            "heading": "What We Sell: Senior Dog Products & Pet Calming Solutions",
+            "text": "<p>We curate and develop products in two core categories: Senior Dog Wellness and Calming & Anxiety. From orthopedic beds and joint supplements to calming vests and enrichment toys, every item in our store is selected with one goal — making your dog's life more comfortable and joyful.</p>"
+          }
+        },
+        {
+          "type": "content_block",
+          "settings": {
+            "heading": "Our Promise: Vet-Informed, Owner-Approved",
+            "text": "<p>Every product we carry has been researched, tested, and reviewed with input from veterinary professionals. We don't just sell products — we stand behind them. If something doesn't work for your pup, our 30-day return policy has you covered. No questions asked.</p>"
+          }
+        },
+        {
+          "type": "content_block",
+          "settings": {
+            "heading": "Who We're For",
+            "text": "<p>MellowMuttCo is for the pet parent who sees their dog as family. Whether you're helping an aging companion stay comfortable or soothing an anxious pup through life's stressful moments, we're here to help. Because every dog deserves to live their golden years in comfort — and every nervous pup deserves a little peace.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

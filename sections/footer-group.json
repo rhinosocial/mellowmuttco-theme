@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "description": "Gentle care for senior dogs and anxious pups. Vet-informed wellness delivered to your door.",
+        "copyright": "© 2026 MellowMuttCo · Rhino Social LLC",
+        "show_payment_icons": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

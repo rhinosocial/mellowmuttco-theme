@@ -1,0 +1,139 @@
+/* ============================================================
+   MellowMuttCo — Hero Banner
+   ============================================================ */
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 500px;
+  max-height: 900px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-banner__media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-banner__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2C4A3E 0%, #3D2B1F 100%);
+}
+
+.hero-banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(135deg, rgba(44,74,62,0.85) 0%, rgba(44,74,62,0.4) 60%, rgba(0,0,0,0.1) 100%);
+}
+
+.hero-banner__content {
+  position: relative;
+  z-index: 3;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 80px;
+  width: 100%;
+}
+
+.hero-banner__inner {
+  max-width: 600px;
+}
+
+.hero-banner__eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-amber);
+  margin-bottom: 16px;
+}
+
+.hero-banner__heading {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  color: var(--color-white);
+  line-height: 1.15;
+}
+
+.hero-banner__heading em {
+  font-style: italic;
+  color: var(--color-amber);
+}
+
+.hero-banner__description {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-top: 16px;
+}
+
+.hero-banner__buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-banner__trust {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+  .hero-banner {
+    height: 70vh;
+    min-height: 450px;
+  }
+
+  .hero-banner__content {
+    padding: 0 24px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-banner__inner {
+    max-width: 100%;
+  }
+
+  .hero-banner__overlay {
+    background: linear-gradient(180deg, rgba(44,74,62,0.7) 0%, rgba(44,74,62,0.85) 100%);
+  }
+
+  .hero-banner__heading {
+    font-size: 32px;
+  }
+
+  .hero-banner__description {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .hero-banner__buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-banner__buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

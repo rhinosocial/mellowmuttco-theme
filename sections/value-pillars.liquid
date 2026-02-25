@@ -1,0 +1,107 @@
+{{ 'section-value-pillars.css' | asset_url | stylesheet_tag }}
+
+<section class="value-pillars" data-section-id="{{ section.id }}">
+  <div class="value-pillars__inner">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header animate-in">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="value-pillars__grid animate-stagger">
+      {%- for block in section.blocks -%}
+        <div class="value-pillar" {{ block.shopify_attributes }}>
+          <div class="value-pillar__icon">
+            {% render 'icon-trust', icon: block.settings.icon %}
+          </div>
+          <h3 class="value-pillar__heading">{{ block.settings.heading }}</h3>
+          <p class="value-pillar__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+{% schema %}
+{
+  "name": "Value Pillars",
+  "tag": "section",
+  "class": "value-pillars-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Why Pet Parents Trust MellowMutt"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "vet", "label": "Shield / Vet" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "paw", "label": "Paw" },
+            { "value": "star", "label": "Star" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "returns", "label": "Returns" }
+          ],
+          "default": "vet"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Vet-Informed"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Every product is researched and reviewed by veterinary professionals to ensure safety and effectiveness."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value Pillars",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "vet",
+            "heading": "Vet-Informed Formulas",
+            "text": "Every product is researched and reviewed by veterinary professionals to ensure safety and effectiveness."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "heart",
+            "heading": "Made with Love",
+            "text": "We're pet parents too. Every product is something we'd use for our own senior dogs and anxious pups."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "icon": "paw",
+            "heading": "Tail-Wagging Guarantee",
+            "text": "Not satisfied? We offer hassle-free 30-day returns because your pup's happiness is our priority."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

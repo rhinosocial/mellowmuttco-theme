@@ -1,0 +1,48 @@
+{%- if section.settings.enable -%}
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      {{ section.settings.text }}
+      {%- if section.settings.link_text != blank and section.settings.link_url != blank -%}
+        | <a href="{{ section.settings.link_url }}">{{ section.settings.link_text }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "class": "announcement-bar-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Enable announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "🐾 Free Shipping on Orders $50+"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Shop Senior Wellness"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#2C4A3E"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,84 @@
+{
+  "general": {
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "search": {
+      "placeholder": "Search our store...",
+      "submit": "Search",
+      "no_results": "No results found",
+      "results_for": "Results for"
+    },
+    "newsletter": {
+      "email_placeholder": "Enter your email",
+      "submit": "Subscribe",
+      "success": "Thanks for subscribing!"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "cart": "Cart",
+    "search": "Search",
+    "account": "Account"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "price": {
+        "from": "From",
+        "sale": "Sale"
+      },
+      "quantity": "Quantity"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_products": "No products found in this collection.",
+      "view_all": "View All"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "continue_shopping": "Continue Shopping",
+      "free_shipping": "Free shipping earned!",
+      "shipping_away": "You're {{ amount }} away from FREE shipping!",
+      "remove": "Remove"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read More →",
+      "back_to_blog": "← Back to blog",
+      "comments": "Comments",
+      "post_comment": "Post Comment"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "My Account"
+    },
+    "login": {
+      "title": "Login"
+    },
+    "register": {
+      "title": "Create Account"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send Message",
+      "success": "Thanks for your message! We'll get back to you within 24 hours."
+    }
+  }
+}

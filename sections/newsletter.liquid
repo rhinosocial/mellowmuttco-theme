@@ -1,0 +1,71 @@
+{{ 'section-newsletter.css' | asset_url | stylesheet_tag }}
+
+<section class="newsletter" data-section-id="{{ section.id }}">
+  <div class="newsletter__inner animate-in">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="newsletter__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subtext != blank -%}
+      <p class="newsletter__text">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+
+    {% form 'customer', class: 'newsletter__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input
+        type="email"
+        name="contact[email]"
+        class="newsletter__input"
+        placeholder="Enter your email"
+        required
+        autocomplete="email"
+        aria-label="Email address"
+      >
+      <button type="submit" class="newsletter__submit">
+        {{ section.settings.button_text | default: "Get My 15% Off" }}
+      </button>
+    {% endform %}
+
+    {%- if section.settings.privacy_text != blank -%}
+      <p class="newsletter__privacy">{{ section.settings.privacy_text }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "newsletter-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the Pack 🐾"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Get 15% off your first order plus tips for keeping your senior pup happy and healthy."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Get My 15% Off"
+    },
+    {
+      "type": "text",
+      "id": "privacy_text",
+      "label": "Privacy text",
+      "default": "We respect your privacy. Unsubscribe anytime."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

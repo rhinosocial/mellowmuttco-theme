@@ -1,0 +1,29 @@
+{%- comment -%}
+  Cart Line Item Snippet
+  Usage: {% render 'cart-line-item', item: item %}
+  Note: Cart drawer uses JS rendering for AJAX updates.
+  This snippet is used for the fallback /cart page.
+{%- endcomment -%}
+
+<div class="cart-line-item" data-key="{{ item.key }}">
+  <a href="{{ item.url }}">
+    {% if item.image %}
+      <img class="cart-line-item__image" src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" width="60" height="60" loading="lazy">
+    {% endif %}
+  </a>
+  <div class="cart-line-item__details">
+    <a href="{{ item.url }}" class="cart-line-item__title">{{ item.product.title }}</a>
+    {% if item.variant.title != 'Default Title' %}
+      <div class="cart-line-item__variant">{{ item.variant.title }}</div>
+    {% endif %}
+    <div class="cart-line-item__price">{{ item.final_line_price | money }}</div>
+    <div class="cart-line-item__actions">
+      <div class="cart-line-item__qty">
+        <button class="cart-line-item__qty-btn" data-key="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}">−</button>
+        <span class="cart-line-item__qty-value">{{ item.quantity }}</span>
+        <button class="cart-line-item__qty-btn" data-key="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}">+</button>
+      </div>
+      <button class="cart-line-item__remove" data-key="{{ item.key }}" data-qty="0">Remove</button>
+    </div>
+  </div>
+</div>

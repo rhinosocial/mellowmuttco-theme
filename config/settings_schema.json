@@ -1,0 +1,205 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "MellowMuttCo",
+    "theme_version": "1.0.0",
+    "theme_author": "MellowMuttCo",
+    "theme_documentation_url": "https://mellowmuttco.com",
+    "theme_support_url": "https://mellowmuttco.com/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_bark",
+        "label": "Bark (Primary Text)",
+        "default": "#3D2B1F"
+      },
+      {
+        "type": "color",
+        "id": "color_amber",
+        "label": "Amber (Accents & Buttons)",
+        "default": "#C8935A"
+      },
+      {
+        "type": "color",
+        "id": "color_sage",
+        "label": "Sage (Category Badges)",
+        "default": "#8FA87E"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream (Main Background)",
+        "default": "#F6F0E8"
+      },
+      {
+        "type": "color",
+        "id": "color_warm_white",
+        "label": "Warm White (Cards)",
+        "default": "#FDFAF6"
+      },
+      {
+        "type": "color",
+        "id": "color_tan",
+        "label": "Tan (Borders)",
+        "default": "#E8D5BE"
+      },
+      {
+        "type": "color",
+        "id": "color_forest",
+        "label": "Forest (Footer & Dark Sections)",
+        "default": "#2C4A3E"
+      },
+      {
+        "type": "color",
+        "id": "color_clay",
+        "label": "Clay (Muted Text)",
+        "default": "#B8856C"
+      },
+      {
+        "type": "color",
+        "id": "color_amber_dark",
+        "label": "Amber Dark (Hover State)",
+        "default": "#B8824E"
+      },
+      {
+        "type": "color",
+        "id": "color_amber_accessible",
+        "label": "Amber Accessible (Text on Light)",
+        "default": "#A67A42"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Font Settings"
+      },
+      {
+        "type": "select",
+        "id": "heading_font",
+        "label": "Heading Font",
+        "default": "DM Serif Display",
+        "options": [
+          { "value": "DM Serif Display", "label": "DM Serif Display" },
+          { "value": "Playfair Display", "label": "Playfair Display" },
+          { "value": "Lora", "label": "Lora" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "body_font",
+        "label": "Body Font",
+        "default": "Outfit",
+        "options": [
+          { "value": "Outfit", "label": "Outfit" },
+          { "value": "Inter", "label": "Inter" },
+          { "value": "Nunito Sans", "label": "Nunito Sans" }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "base_font_size",
+        "label": "Base Font Size (px)",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo_image",
+        "label": "Logo Image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo Width",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "default": 160,
+        "unit": "px"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social Media Links"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "text",
+        "id": "social_email",
+        "label": "Contact Email",
+        "default": "hello@mellowmuttco.com"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cart Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable Cart Drawer",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "Free Shipping Threshold ($)",
+        "min": 0,
+        "max": 200,
+        "step": 5,
+        "default": 50,
+        "unit": "$"
+      }
+    ]
+  }
+]

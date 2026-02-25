@@ -1,0 +1,49 @@
+/* ============================================================
+   MellowMuttCo — Trust Bar
+   ============================================================ */
+
+.trust-bar {
+  background: var(--color-white);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-tan);
+}
+
+.trust-bar__grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 24px;
+}
+
+.trust-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-bar__icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-amber);
+  flex-shrink: 0;
+}
+
+.trust-bar__text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-bark);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .trust-bar__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    justify-items: center;
+  }
+}

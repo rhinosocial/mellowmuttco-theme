@@ -1,0 +1,45 @@
+<div class="cart-drawer__overlay"></div>
+<div class="cart-drawer" aria-label="Shopping cart" role="dialog" aria-modal="true">
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">Your Cart</h2>
+    <button class="cart-drawer__close" aria-label="Close cart">
+      {% render 'icon-trust', icon: 'close' %}
+    </button>
+  </div>
+
+  <div class="cart-drawer__shipping-bar">
+    <p class="cart-drawer__shipping-text">You're <strong>${{ settings.free_shipping_threshold | default: 50 }}</strong> away from FREE shipping!</p>
+    <div class="cart-drawer__shipping-track">
+      <div class="cart-drawer__shipping-fill" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <div class="cart-drawer__items">
+    {%- for item in cart.items -%}
+      {% render 'cart-line-item', item: item %}
+    {%- endfor -%}
+  </div>
+
+  <div class="cart-drawer__empty" {% if cart.item_count > 0 %}style="display:none;"{% endif %}>
+    <svg class="cart-drawer__empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <p class="cart-drawer__empty-text">Your cart is empty</p>
+    <a href="/collections" class="btn btn--primary">Start Shopping</a>
+  </div>
+
+  <div class="cart-drawer__footer" {% if cart.item_count == 0 %}style="display:none;"{% endif %}>
+    <div class="cart-drawer__subtotal">
+      <span class="cart-drawer__subtotal-label">Subtotal</span>
+      <span class="cart-drawer__subtotal-value">{{ cart.total_price | money }}</span>
+    </div>
+    <a href="/checkout" class="cart-drawer__checkout">Checkout</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "tag": "div",
+  "class": "cart-drawer-wrapper",
+  "settings": []
+}
+{% endschema %}

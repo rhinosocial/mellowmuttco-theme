@@ -1,0 +1,226 @@
+/* ============================================================
+   MellowMuttCo — Footer Component
+   ============================================================ */
+
+.site-footer {
+  background: var(--color-forest);
+  color: var(--color-warm-white);
+  padding: 64px 0 0;
+}
+
+.site-footer__grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+}
+
+/* Brand Column */
+.site-footer__brand-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.site-footer__brand-name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+}
+
+.site-footer__brand-name span:first-child {
+  color: var(--color-white);
+}
+
+.site-footer__brand-name span:last-child {
+  color: var(--color-amber);
+}
+
+.site-footer__brand-sub {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-clay);
+  margin-top: 2px;
+}
+
+.site-footer__description {
+  font-size: 14px;
+  color: var(--color-tan);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+/* Social Icons */
+.site-footer__social {
+  display: flex;
+  gap: 12px;
+}
+
+.site-footer__social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  transition: all var(--transition);
+}
+
+.site-footer__social-link:hover {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.site-footer__social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Link Columns */
+.site-footer__heading {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-white);
+  margin-bottom: 20px;
+}
+
+.site-footer__links {
+  list-style: none;
+}
+
+.site-footer__link {
+  display: block;
+  font-size: 14px;
+  color: var(--color-tan);
+  line-height: 2.2;
+  transition: color var(--transition);
+}
+
+.site-footer__link:hover {
+  color: var(--color-amber);
+}
+
+.site-footer__email {
+  font-size: 14px;
+  color: var(--color-tan);
+  margin-bottom: 16px;
+}
+
+.site-footer__email a {
+  color: var(--color-tan);
+  transition: color var(--transition);
+}
+
+.site-footer__email a:hover {
+  color: var(--color-amber);
+}
+
+.site-footer__newsletter-text {
+  font-size: 14px;
+  color: var(--color-tan);
+  margin-bottom: 12px;
+}
+
+.site-footer__newsletter-form {
+  display: flex;
+  gap: 8px;
+}
+
+.site-footer__newsletter-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  font-size: 13px;
+}
+
+.site-footer__newsletter-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.site-footer__newsletter-btn {
+  padding: 10px 16px;
+  background: var(--color-amber);
+  color: var(--color-white);
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.site-footer__newsletter-btn:hover {
+  background: var(--color-amber-dark);
+}
+
+/* Bottom Bar */
+.site-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 48px;
+  padding: 20px 0;
+}
+
+.site-footer__bottom-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-footer__copyright {
+  font-size: 13px;
+  color: var(--color-clay);
+}
+
+.site-footer__payments {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-footer__payment-icon {
+  height: 32px;
+  opacity: 0.6;
+  transition: opacity var(--transition);
+}
+
+.site-footer__payment-icon:hover {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 1023px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .site-footer__bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,67 @@
+/* ============================================================
+   MellowMuttCo — Value Pillars
+   ============================================================ */
+
+.value-pillars {
+  background: var(--color-warm-white);
+  padding: var(--section-padding) 0;
+}
+
+.value-pillars__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.value-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.value-pillar {
+  text-align: center;
+}
+
+.value-pillar__icon {
+  width: 64px;
+  height: 64px;
+  background: var(--color-cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.value-pillar__icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-amber);
+}
+
+.value-pillar__heading {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  color: var(--color-bark);
+  margin-top: 20px;
+}
+
+.value-pillar__text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-clay);
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .value-pillars {
+    padding: var(--section-padding-mobile) 0;
+  }
+
+  .value-pillars__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

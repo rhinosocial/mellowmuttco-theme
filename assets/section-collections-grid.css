@@ -1,0 +1,30 @@
+/* ============================================================
+   MellowMuttCo — Collections Grid
+   ============================================================ */
+
+.collections-grid {
+  background: var(--color-cream);
+  padding: var(--section-padding) 0;
+}
+
+.collections-grid__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.collections-grid__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 767px) {
+  .collections-grid {
+    padding: var(--section-padding-mobile) 0;
+  }
+
+  .collections-grid__cards {
+    grid-template-columns: 1fr;
+  }
+}

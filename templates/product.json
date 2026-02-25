@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-template",
+      "blocks": {
+        "tab-description": {
+          "type": "tab",
+          "settings": {
+            "heading": "Description",
+            "content": "<p>Full product description with details about materials, dimensions, and care instructions.</p>"
+          }
+        },
+        "tab-ingredients": {
+          "type": "tab",
+          "settings": {
+            "heading": "Ingredients & Materials",
+            "content": "<p>Made with premium, pet-safe materials. Check individual product listings for full ingredient lists.</p>"
+          }
+        },
+        "tab-shipping": {
+          "type": "tab",
+          "settings": {
+            "heading": "Shipping & Returns",
+            "content": "<p>Free shipping on orders over $50. Standard delivery in 3-5 business days. 30-day hassle-free returns.</p>"
+          }
+        }
+      },
+      "block_order": ["tab-description", "tab-ingredients", "tab-shipping"]
+    }
+  },
+  "order": ["main"]
+}

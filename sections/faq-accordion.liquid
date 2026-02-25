@@ -1,0 +1,136 @@
+{{ 'section-faq.css' | asset_url | stylesheet_tag }}
+
+<div class="page-header">
+  <h1>{{ section.settings.page_title | default: 'Frequently Asked Questions' }}</h1>
+  <div class="page-header__accent"></div>
+</div>
+
+<section class="faq-section" data-section-id="{{ section.id }}">
+  <div class="faq-section__inner">
+    {%- for block in section.blocks -%}
+      <div class="faq-item" {{ block.shopify_attributes }}>
+        <button class="faq-item__question" aria-expanded="false">
+          <span class="faq-item__question-text">{{ block.settings.question }}</span>
+          <span class="faq-item__icon">{% render 'icon-trust', icon: 'plus' %}</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">{{ block.settings.answer }}</div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{%- comment -%} FAQPage JSON-LD Schema {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    {
+      "@type": "Question",
+      "name": {{ block.settings.question | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ block.settings.answer | strip_html | json }}
+      }
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "tag": "section",
+  "class": "faq-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Page title",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What makes MellowMuttCo different?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>We specialize exclusively in products for senior dogs and anxious pups. Every product in our catalog is vet-informed, meaning it's been researched or reviewed by veterinary professionals for safety and effectiveness.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What makes MellowMuttCo different from other pet stores?",
+            "answer": "<p>We specialize exclusively in products for senior dogs and anxious pups. Every product in our catalog is vet-informed, meaning it's been researched or reviewed by veterinary professionals for safety and effectiveness.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you offer free shipping?",
+            "answer": "<p>Yes! We offer free standard shipping on all orders over $50 within the continental United States. Orders typically ship within 1-2 business days.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We offer a 30-day hassle-free return policy. If you or your pup aren't completely satisfied, simply reach out to our team and we'll make it right — no questions asked.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Are your products safe for all dogs?",
+            "answer": "<p>Our products are specifically designed for senior dogs and anxious pups. However, we always recommend consulting with your veterinarian before introducing new supplements or wellness products, especially if your dog has existing health conditions.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I know which products are right for my dog?",
+            "answer": "<p>We recommend taking our 2-minute product quiz, which asks a few simple questions about your dog's age, breed, and specific needs. Based on your answers, we'll recommend a personalized product selection.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Currently, we ship within the United States only. We're working on expanding our shipping to international destinations. Sign up for our newsletter to be the first to know when we launch international shipping.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How can I contact customer support?",
+            "answer": "<p>You can reach our friendly support team at hello@mellowmuttco.com. We typically respond within 24 hours during business days. You can also use our Contact page to send us a message.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

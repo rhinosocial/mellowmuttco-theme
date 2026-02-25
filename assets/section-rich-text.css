@@ -1,0 +1,64 @@
+/* ============================================================
+   MellowMuttCo — Rich Text
+   ============================================================ */
+
+.rich-text {
+  padding: var(--section-padding) 0;
+}
+
+.rich-text__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.rich-text__content {
+  max-width: 720px;
+}
+
+.rich-text__content--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.rich-text__content--left {
+  text-align: left;
+}
+
+.rich-text__content--right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.rich-text__heading {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  color: var(--color-bark);
+  margin-bottom: 16px;
+}
+
+.rich-text__body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-bark);
+  line-height: 1.7;
+}
+
+.rich-text__body p + p {
+  margin-top: 16px;
+}
+
+.rich-text__btn {
+  margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+  .rich-text {
+    padding: var(--section-padding-mobile) 0;
+  }
+
+  .rich-text__heading {
+    font-size: 28px;
+  }
+}

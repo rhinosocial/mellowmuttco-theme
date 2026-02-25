@@ -1,0 +1,194 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "eyebrow": "VET-INFORMED WELLNESS",
+        "heading": "<p>Gentle Care for <em>Senior Dogs<\/em> & Anxious Pups<\/p>",
+        "description": "Vet-informed products that actually make a difference — orthopedic beds, joint supplements, calming solutions, and more.",
+        "button_1_label": "Shop Senior Wellness",
+        "button_2_label": "Shop Calming Solutions",
+        "trust_text": "⭐ Trusted by thousands of pet parents across the US",
+        "overlay_opacity": 70
+      }
+    },
+    "trust-bar": {
+      "type": "trust-bar",
+      "blocks": {
+        "trust-1": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shipping",
+            "text": "Free Shipping $50+"
+          }
+        },
+        "trust-2": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "returns",
+            "text": "30-Day Returns"
+          }
+        },
+        "trust-3": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "vet",
+            "text": "Vet-Informed Products"
+          }
+        },
+        "trust-4": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "heart",
+            "text": "Family-Owned Brand"
+          }
+        }
+      },
+      "block_order": ["trust-1", "trust-2", "trust-3", "trust-4"]
+    },
+    "collections-grid": {
+      "type": "collections-grid",
+      "settings": {
+        "heading": "Shop by Category",
+        "subheading": "Two specialties. One mission: happier, healthier dogs."
+      },
+      "blocks": {
+        "collection-1": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Senior Dog Wellness",
+            "subtitle": "Beds, supplements, feeders & mobility aids"
+          }
+        },
+        "collection-2": {
+          "type": "collection_card",
+          "settings": {
+            "title": "Calming & Anxiety",
+            "subtitle": "Vests, treats, mats & enrichment toys"
+          }
+        }
+      },
+      "block_order": ["collection-1", "collection-2"]
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Best Sellers",
+        "subheading": "Our most loved products for senior dogs and anxious pups.",
+        "products_to_show": 4,
+        "show_view_all": true
+      }
+    },
+    "quiz-banner": {
+      "type": "quiz-banner",
+      "settings": {
+        "enable": true,
+        "heading": "Not Sure Where to Start?",
+        "description": "Answer 3 quick questions and we'll recommend the right products for your pup.",
+        "button_label": "Take the 2-Minute Quiz →"
+      }
+    },
+    "value-pillars": {
+      "type": "value-pillars",
+      "settings": {
+        "heading": "Why Pet Parents Trust MellowMutt"
+      },
+      "blocks": {
+        "pillar-1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "vet",
+            "heading": "Vet-Informed Formulas",
+            "text": "Every product is researched and reviewed by veterinary professionals to ensure safety and effectiveness."
+          }
+        },
+        "pillar-2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "heart",
+            "heading": "Made with Love",
+            "text": "We're pet parents too. Every product is something we'd use for our own senior dogs and anxious pups."
+          }
+        },
+        "pillar-3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "paw",
+            "heading": "Tail-Wagging Guarantee",
+            "text": "Not satisfied? We offer hassle-free 30-day returns because your pup's happiness is our priority."
+          }
+        }
+      },
+      "block_order": ["pillar-1", "pillar-2", "pillar-3"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "What Pet Parents Are Saying"
+      },
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "The orthopedic bed changed everything for our old boy. He sleeps through the night now and gets up so much easier in the morning.",
+            "author": "Sarah M.",
+            "dog_info": "mom to Duke (Labrador, 12)",
+            "verified": true
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "My anxious rescue has been so much calmer since we started using the calming treats and thunder vest combo. Best purchase ever!",
+            "author": "James K.",
+            "dog_info": "dad to Bella (Rescue Mix, 5)",
+            "verified": true
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "stars": 5,
+            "quote": "I've tried so many joint supplements. This is the first one where I actually noticed a difference in how she moves. She's like a puppy again!",
+            "author": "Linda R.",
+            "dog_info": "mom to Rosie (Golden Retriever, 11)",
+            "verified": true
+          }
+        }
+      },
+      "block_order": ["testimonial-1", "testimonial-2", "testimonial-3"]
+    },
+    "blog-posts": {
+      "type": "blog-posts",
+      "settings": {
+        "heading": "The MellowMutt Journal",
+        "posts_to_show": 2,
+        "show_date": true,
+        "show_category": true,
+        "color_scheme": "warm-white"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Pack 🐾",
+        "subtext": "Get 15% off your first order plus tips for keeping your senior pup happy and healthy.",
+        "button_text": "Get My 15% Off",
+        "privacy_text": "We respect your privacy. Unsubscribe anytime."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust-bar",
+    "collections-grid",
+    "featured-collection",
+    "quiz-banner",
+    "value-pillars",
+    "testimonials",
+    "blog-posts",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,109 @@
+/* ============================================================
+   MellowMuttCo — Testimonials
+   ============================================================ */
+
+.testimonials {
+  background: var(--color-cream);
+  padding: var(--section-padding) 0;
+}
+
+.testimonials__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.testimonial-card {
+  background: var(--color-warm-white);
+  border-radius: var(--card-radius);
+  padding: 32px;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.testimonial-card__stars {
+  color: var(--color-amber);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.testimonial-card__quote {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--color-bark);
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+.testimonial-card__author {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-bark);
+  margin-top: 16px;
+}
+
+.testimonial-card__dog {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-clay);
+  margin-top: 2px;
+}
+
+.testimonial-card__verified {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-sage);
+  margin-top: 8px;
+}
+
+.testimonial-card__verified svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 1023px) {
+  .testimonials__grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .testimonials {
+    padding: var(--section-padding-mobile) 0;
+  }
+
+  .testimonials__grid {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    gap: 16px;
+    max-width: none;
+    padding-bottom: 8px;
+  }
+
+  .testimonial-card {
+    min-width: 280px;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+}

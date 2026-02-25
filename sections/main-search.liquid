@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h1>Search Results</h1>
+  <div class="page-header__accent"></div>
+</div>
+
+<section class="section section--cream">
+  <div class="container">
+    <form action="/search" method="get" style="max-width:600px;margin:0 auto 48px;display:flex;gap:8px;">
+      <input type="search" name="q" class="form-input" placeholder="Search our store..." value="{{ search.terms | escape }}" aria-label="Search">
+      <button type="submit" class="btn btn--primary">Search</button>
+    </form>
+
+    {% if search.performed %}
+      {% if search.results_count > 0 %}
+        <p style="text-align:center;color:var(--color-clay);margin-bottom:32px;">
+          {{ search.results_count }} result{{ search.results_count | pluralize: '', 's' }} for "{{ search.terms }}"
+        </p>
+        <div class="grid grid--4">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              {% render 'product-card', product: item %}
+            {% elsif item.object_type == 'article' %}
+              {% render 'blog-card', article: item, show_date: true, show_category: true %}
+            {% else %}
+              <div class="product-card">
+                <div class="product-card__content">
+                  <h3 class="product-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                  <p style="font-size:14px;color:var(--color-clay);margin-top:8px;">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align:center;padding:48px 0;">
+          <p style="font-size:18px;color:var(--color-clay);margin-bottom:24px;">No results found for "{{ search.terms }}"</p>
+          <a href="/collections" class="btn btn--primary">Browse Products</a>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Page",
+  "tag": "section",
+  "class": "main-search-section",
+  "settings": []
+}
+{% endschema %}

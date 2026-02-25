@@ -1,0 +1,131 @@
+<footer class="site-footer" data-section-id="{{ section.id }}">
+  <div class="site-footer__grid">
+    {%- comment -%} Brand Column {%- endcomment -%}
+    <div class="site-footer__brand">
+      <div class="site-footer__brand-logo">
+        <span class="site-footer__brand-name"><span>Mellow</span><span>Mutt</span></span>
+        <span class="site-footer__brand-sub">COMPANY</span>
+      </div>
+      <p class="site-footer__description">{{ section.settings.description | default: 'Gentle care for senior dogs and anxious pups. Vet-informed wellness delivered to your door.' }}</p>
+      <div class="site-footer__social">
+        {% if settings.social_instagram != blank %}
+          <a href="{{ settings.social_instagram }}" class="site-footer__social-link" aria-label="Instagram" target="_blank" rel="noopener">{% render 'icon-trust', icon: 'instagram' %}</a>
+        {% endif %}
+        {% if settings.social_tiktok != blank %}
+          <a href="{{ settings.social_tiktok }}" class="site-footer__social-link" aria-label="TikTok" target="_blank" rel="noopener">{% render 'icon-trust', icon: 'tiktok' %}</a>
+        {% endif %}
+        {% if settings.social_facebook != blank %}
+          <a href="{{ settings.social_facebook }}" class="site-footer__social-link" aria-label="Facebook" target="_blank" rel="noopener">{% render 'icon-trust', icon: 'facebook' %}</a>
+        {% endif %}
+        {% if settings.social_pinterest != blank %}
+          <a href="{{ settings.social_pinterest }}" class="site-footer__social-link" aria-label="Pinterest" target="_blank" rel="noopener">{% render 'icon-trust', icon: 'pinterest' %}</a>
+        {% endif %}
+        {%- comment -%} Show placeholder icons if no social links configured {%- endcomment -%}
+        {% if settings.social_instagram == blank and settings.social_tiktok == blank and settings.social_facebook == blank and settings.social_pinterest == blank %}
+          <a href="#" class="site-footer__social-link" aria-label="Instagram">{% render 'icon-trust', icon: 'instagram' %}</a>
+          <a href="#" class="site-footer__social-link" aria-label="TikTok">{% render 'icon-trust', icon: 'tiktok' %}</a>
+          <a href="#" class="site-footer__social-link" aria-label="Facebook">{% render 'icon-trust', icon: 'facebook' %}</a>
+          <a href="#" class="site-footer__social-link" aria-label="Pinterest">{% render 'icon-trust', icon: 'pinterest' %}</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {%- comment -%} Shop Column {%- endcomment -%}
+    <div class="site-footer__col">
+      <h3 class="site-footer__heading">Shop</h3>
+      <ul class="site-footer__links">
+        {%- for link in linklists[section.settings.menu_shop].links -%}
+          <li><a href="{{ link.url }}" class="site-footer__link">{{ link.title }}</a></li>
+        {%- endfor -%}
+        {%- if linklists[section.settings.menu_shop].links.size == 0 -%}
+          <li><a href="/collections" class="site-footer__link">Shop All</a></li>
+          <li><a href="/collections" class="site-footer__link">Senior Dog Wellness</a></li>
+          <li><a href="/collections" class="site-footer__link">Calming & Anxiety</a></li>
+          <li><a href="/collections" class="site-footer__link">Best Sellers</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    {%- comment -%} Help Column {%- endcomment -%}
+    <div class="site-footer__col">
+      <h3 class="site-footer__heading">Help</h3>
+      <ul class="site-footer__links">
+        {%- for link in linklists[section.settings.menu_help].links -%}
+          <li><a href="{{ link.url }}" class="site-footer__link">{{ link.title }}</a></li>
+        {%- endfor -%}
+        {%- if linklists[section.settings.menu_help].links.size == 0 -%}
+          <li><a href="/pages/contact" class="site-footer__link">Contact Us</a></li>
+          <li><a href="/policies/shipping-policy" class="site-footer__link">Shipping Policy</a></li>
+          <li><a href="/policies/refund-policy" class="site-footer__link">Returns & Refunds</a></li>
+          <li><a href="/pages/faq" class="site-footer__link">FAQ</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    {%- comment -%} Connect Column {%- endcomment -%}
+    <div class="site-footer__col">
+      <h3 class="site-footer__heading">Connect</h3>
+      <p class="site-footer__email">
+        <a href="mailto:{{ settings.social_email | default: 'hello@mellowmuttco.com' }}">{{ settings.social_email | default: 'hello@mellowmuttco.com' }}</a>
+      </p>
+      <p class="site-footer__newsletter-text">Join our newsletter for 15% off</p>
+      {% form 'customer', class: 'site-footer__newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter,footer">
+        <input type="email" name="contact[email]" class="site-footer__newsletter-input" placeholder="Email" required aria-label="Email for newsletter">
+        <button type="submit" class="site-footer__newsletter-btn">Join</button>
+      {% endform %}
+    </div>
+  </div>
+
+  {%- comment -%} Bottom Bar {%- endcomment -%}
+  <div class="site-footer__bottom">
+    <div class="site-footer__bottom-inner">
+      <p class="site-footer__copyright">
+        {{ section.settings.copyright | default: '© 2026 MellowMuttCo · Rhino Social LLC' }}
+      </p>
+      {% if section.settings.show_payment_icons %}
+        <div class="site-footer__payments">
+          {{ shop.enabled_payment_types | payment_type_svg_tag }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Brand description",
+      "default": "Gentle care for senior dogs and anxious pups. Vet-informed wellness delivered to your door."
+    },
+    {
+      "type": "link_list",
+      "id": "menu_shop",
+      "label": "Shop menu",
+      "default": "footer"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_help",
+      "label": "Help menu"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright text",
+      "default": "© 2026 MellowMuttCo · Rhino Social LLC"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+{{ 'section-about-header.css' | asset_url | stylesheet_tag }}
+
+<div class="page-header">
+  <h1>{{ article.title }}</h1>
+  <div class="page-header__accent"></div>
+</div>
+
+<article class="about-content" data-section-id="{{ section.id }}">
+  <div class="about-content__inner">
+    <div style="margin-bottom: 24px; display: flex; align-items: center; gap: 12px;">
+      {% if article.tags.size > 0 %}
+        {% assign tag = article.tags[0] %}
+        {% if tag == 'Senior Wellness' %}
+          <span class="badge badge--sage">{{ tag }}</span>
+        {% else %}
+          <span class="badge badge--amber">{{ tag }}</span>
+        {% endif %}
+      {% endif %}
+      <time class="blog-card__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}" style="font-size: 14px; color: var(--color-clay);">
+        {{ article.published_at | date: '%B %d, %Y' }}
+      </time>
+      <span style="font-size: 14px; color: var(--color-clay);">by {{ article.author }}</span>
+    </div>
+
+    {% if article.image %}
+      <div style="border-radius: 16px; overflow: hidden; margin-bottom: 32px;">
+        <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" width="1200" loading="lazy" style="width:100%;height:auto;">
+      </div>
+    {% endif %}
+
+    <div class="about-content__section">
+      {{ article.content }}
+    </div>
+
+    {% if blog.comments_enabled? %}
+      <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--color-tan);">
+        <h2 style="margin-bottom: 24px;">Comments</h2>
+        {% for comment in article.comments %}
+          <div style="margin-bottom: 24px; padding: 20px; background: var(--color-warm-white); border-radius: 12px;">
+            <p style="font-weight: 600; margin-bottom: 4px;">{{ comment.author }}</p>
+            <p style="font-size: 13px; color: var(--color-clay); margin-bottom: 8px;">{{ comment.created_at | date: '%B %d, %Y' }}</p>
+            {{ comment.content }}
+          </div>
+        {% endfor %}
+
+        {% form 'new_comment', article %}
+          <div style="display: grid; gap: 16px; max-width: 600px;">
+            <input type="text" name="comment[author]" class="form-input" placeholder="Your name" required>
+            <input type="email" name="comment[email]" class="form-input" placeholder="Your email" required>
+            <textarea name="comment[body]" class="form-input" placeholder="Your comment" rows="4" required style="resize: vertical;"></textarea>
+            <button type="submit" class="btn btn--primary" style="justify-self: start;">Post Comment</button>
+          </div>
+        {% endform %}
+      </div>
+    {% endif %}
+
+    <div style="margin-top: 32px;">
+      <a href="{{ blog.url }}" style="color: var(--color-amber); font-weight: 500;">← Back to {{ blog.title }}</a>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article Page",
+  "tag": "section",
+  "class": "main-article-section",
+  "settings": []
+}
+{% endschema %}

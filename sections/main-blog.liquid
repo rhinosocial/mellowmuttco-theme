@@ -1,0 +1,45 @@
+{{ 'section-blog-posts.css' | asset_url | stylesheet_tag }}
+
+<div class="page-header">
+  <h1>{{ blog.title | default: 'The MellowMutt Journal' }}</h1>
+  <div class="page-header__accent"></div>
+</div>
+
+<section class="blog-posts section--cream" data-section-id="{{ section.id }}">
+  <div class="blog-posts__inner">
+    <div class="blog-posts__grid">
+      {%- for article in blog.articles -%}
+        {% render 'blog-card', article: article, show_date: true, show_category: true %}
+      {%- endfor -%}
+    </div>
+
+    {% if paginate %}
+      {% if paginate.pages > 1 %}
+        <div class="collection-pagination" style="margin-top: 48px;">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}">&laquo;</a>
+          {% endif %}
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}">{{ part.title }}</a>
+            {% else %}
+              <span class="current">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}">&raquo;</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog Page",
+  "tag": "section",
+  "class": "main-blog-section",
+  "settings": []
+}
+{% endschema %}

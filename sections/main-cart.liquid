@@ -1,0 +1,40 @@
+<div class="page-header">
+  <h1>{{ 'cart.general.title' | t }}</h1>
+  <div class="page-header__accent"></div>
+</div>
+
+<section class="section section--cream">
+  <div class="container" style="max-width:900px;">
+    {% if cart.item_count > 0 %}
+      <div style="margin-bottom: 24px;">
+        {% for item in cart.items %}
+          {% render 'cart-line-item', item: item %}
+        {% endfor %}
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--color-tan);">
+        <span style="font-size:18px;font-weight:500;">Subtotal</span>
+        <span style="font-size:22px;font-weight:600;color:var(--color-amber);">{{ cart.total_price | money }}</span>
+      </div>
+
+      <div style="text-align:right;margin-top:24px;">
+        <a href="/checkout" class="btn btn--primary" style="padding:16px 48px;font-size:16px;">Checkout</a>
+      </div>
+    {% else %}
+      <div style="text-align:center;padding:64px 0;">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-tan)" stroke-width="1.5" style="margin-bottom:16px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <p style="font-size:18px;color:var(--color-clay);margin-bottom:24px;">{{ 'cart.general.empty' | t }}</p>
+        <a href="/collections" class="btn btn--primary">Start Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "tag": "section",
+  "class": "main-cart-section",
+  "settings": []
+}
+{% endschema %}

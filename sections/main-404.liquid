@@ -1,0 +1,31 @@
+<div class="page-header">
+  <h1>Page Not Found</h1>
+  <div class="page-header__accent"></div>
+</div>
+
+<section class="section section--cream">
+  <div class="container" style="text-align:center;max-width:600px;padding:64px var(--content-padding);">
+    <p style="font-size:18px;color:var(--color-clay);margin-bottom:24px;line-height:1.6;">
+      Looks like this page went for a walk and didn't come back.
+    </p>
+
+    <form action="/search" method="get" style="display:flex;gap:8px;margin-bottom:32px;">
+      <input type="search" name="q" class="form-input" placeholder="Search our store..." aria-label="Search">
+      <button type="submit" class="btn btn--primary">Search</button>
+    </form>
+
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="/" class="btn btn--primary">Back to Home</a>
+      <a href="/collections" class="btn btn--secondary">Browse Products</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "tag": "section",
+  "class": "main-404-section",
+  "settings": []
+}
+{% endschema %}

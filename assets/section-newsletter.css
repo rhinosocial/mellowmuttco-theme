@@ -1,0 +1,101 @@
+/* ============================================================
+   MellowMuttCo — Newsletter
+   ============================================================ */
+
+.newsletter {
+  background: var(--color-bark);
+  padding: 64px 0;
+}
+
+.newsletter__inner {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+  text-align: center;
+}
+
+.newsletter__heading {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  color: var(--color-white);
+}
+
+.newsletter__text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-tan);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.newsletter__form {
+  display: flex;
+  margin-top: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.newsletter__input {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-bark);
+  background: var(--color-white);
+  outline: none;
+  min-width: 0;
+}
+
+.newsletter__input::placeholder {
+  color: var(--color-clay);
+}
+
+.newsletter__submit {
+  padding: 14px 24px;
+  background: var(--color-amber);
+  color: var(--color-white);
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition);
+}
+
+.newsletter__submit:hover {
+  background: var(--color-amber-dark);
+}
+
+.newsletter__privacy {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-clay);
+  margin-top: 12px;
+}
+
+@media (max-width: 767px) {
+  .newsletter {
+    padding: 48px 0;
+  }
+
+  .newsletter__heading {
+    font-size: 28px;
+  }
+
+  .newsletter__form {
+    flex-direction: column;
+    border-radius: 8px;
+  }
+
+  .newsletter__input {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .newsletter__submit {
+    border-radius: 0 0 8px 8px;
+    padding: 16px;
+  }
+}
